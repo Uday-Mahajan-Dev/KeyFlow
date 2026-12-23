@@ -1,0 +1,14 @@
+.git/
+.gitignore
+.gitattributes
+.vscode-test/
+node_modules/
+src/
+test/
+dist-test/
+tsconfig*.json
+esbuild.config.mjs
+PROJECT_PLAN.md
+KeyFlow_icon.png
+*.vsix
+*.map

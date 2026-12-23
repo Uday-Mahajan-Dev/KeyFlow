@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist-test",
+    "rootDir": ".",
+    "sourceMap": false
+  },
+  "include": [
+    "src/types/**/*.ts",
+    "src/core/**/*.ts",
+    "src/actions/actionRegistry.ts",
+    "src/actions/workbenchAdapter.ts",
+    "src/ui/keyFlowController.ts",
+    "test/unit/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "dist-test"]
+}

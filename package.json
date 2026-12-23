@@ -1,0 +1,131 @@
+{
+  "name": "keyflow",
+  "displayName": "KeyFlow",
+  "description": "Custom keyboard shortcut manager with conflict prevention and full keyboard-controlled Explorer navigation.",
+  "version": "0.1.0",
+  "publisher": "keyflow",
+  "license": "Apache-2.0",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Uday-Mahajan-Dev/KeyFlow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Uday-Mahajan-Dev/KeyFlow/issues"
+  },
+  "homepage": "https://github.com/Uday-Mahajan-Dev/KeyFlow#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Keymaps",
+    "Other"
+  ],
+  "keywords": [
+    "keybindings",
+    "shortcuts",
+    "keyboard",
+    "explorer",
+    "navigation",
+    "antigravity"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "keyflow.openManager",
+        "title": "KeyFlow: Open Shortcut Manager"
+      },
+      {
+        "command": "keyflow.explorer.focus",
+        "title": "KeyFlow: Focus Explorer"
+      },
+      {
+        "command": "keyflow.explorer.returnToEditor",
+        "title": "KeyFlow: Return to Active Editor"
+      },
+      {
+        "command": "keyflow.explorer.next",
+        "title": "KeyFlow: Next Explorer Item"
+      },
+      {
+        "command": "keyflow.explorer.previous",
+        "title": "KeyFlow: Previous Explorer Item"
+      },
+      {
+        "command": "keyflow.explorer.expand",
+        "title": "KeyFlow: Expand Selected Folder"
+      },
+      {
+        "command": "keyflow.explorer.collapse",
+        "title": "KeyFlow: Collapse Selected Folder"
+      },
+      {
+        "command": "keyflow.explorer.select",
+        "title": "KeyFlow: Open / Select Explorer Item"
+      },
+      {
+        "command": "keyflow.explorer.revealActive",
+        "title": "KeyFlow: Reveal Active File in Explorer"
+      },
+      {
+        "command": "keyflow.explorer.selectParent",
+        "title": "KeyFlow: Select Parent Folder in Explorer"
+      },
+      {
+        "command": "keyflow.file.newFile",
+        "title": "KeyFlow: Create New File"
+      },
+      {
+        "command": "keyflow.file.newFolder",
+        "title": "KeyFlow: Create New Folder"
+      },
+      {
+        "command": "keyflow.file.rename",
+        "title": "KeyFlow: Rename Selected File or Folder"
+      },
+      {
+        "command": "keyflow.file.delete",
+        "title": "KeyFlow: Delete Selected File or Folder"
+      },
+      {
+        "command": "keyflow.file.duplicateActive",
+        "title": "KeyFlow: Duplicate Active File"
+      },
+      {
+        "command": "keyflow.workbench.openTerminal",
+        "title": "KeyFlow: Toggle Integrated Terminal"
+      },
+      {
+        "command": "keyflow.workbench.toggleExplorer",
+        "title": "KeyFlow: Toggle Explorer Sidebar"
+      },
+      {
+        "command": "keyflow.workbench.closeActiveEditor",
+        "title": "KeyFlow: Close Active Editor"
+      }
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.webview.json --noEmit",
+    "build": "node esbuild.config.mjs",
+    "build:prod": "node esbuild.config.mjs --production",
+    "watch": "node esbuild.config.mjs --watch",
+    "test:unit": "tsc -p tsconfig.test.json && node --test dist-test/test/unit/*.test.js",
+    "test:integration": "tsc -p tsconfig.integration.json && node dist-test/test/integration/runTest.js",
+    "test": "npm run typecheck && npm run build && npm run test:unit"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.4.1",
+    "esbuild": "^0.24.0",
+    "mocha": "^10.8.2",
+    "typescript": "^5.7.0"
+  }
+}

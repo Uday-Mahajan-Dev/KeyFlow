@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src {{cspSource}}; script-src 'nonce-{{nonce}}';"
+  />
+  <title>KeyFlow Shortcut Manager</title>
+  <link rel="stylesheet" href="{{styleUri}}" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1>KeyFlow Shortcut Manager</h1>
+        <p id="host-meta" class="meta"></p>
+      </div>
+      <div class="header-actions">
+        <button id="import-btn" type="button" class="btn btn-secondary">
+          Import Profile
+        </button>
+        <button id="export-btn" type="button" class="btn btn-secondary">
+          Export Profile
+        </button>
+        <button id="reset-btn" type="button" class="btn btn-secondary">
+          Reset KeyFlow Defaults
+        </button>
+      </div>
+    </div>
+
+    <div id="reset-confirm" class="banner banner-warning hidden" role="alert">
+      <span>Remove all KeyFlow-managed shortcuts from <code>keybindings.json</code>? Unrelated user keybindings will not be modified.</span>
+      <div class="banner-actions">
+        <button id="reset-confirm-btn" type="button" class="btn btn-danger">Confirm Reset</button>
+        <button id="reset-cancel-btn" type="button" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+
+    <div id="info-banner" class="banner banner-info hidden" role="status">
+      <span id="info-text"></span>
+      <button id="info-dismiss" type="button" class="btn btn-secondary">Dismiss</button>
+    </div>
+
+    <div id="error-banner" class="banner banner-error hidden" role="alert">
+      <span id="error-text"></span>
+      <button id="error-dismiss" type="button" class="btn btn-secondary">Dismiss</button>
+    </div>
+
+    <div class="toolbar">
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search actions by name or description..."
+        aria-label="Search actions"
+      />
+      <div id="category-tabs" class="tabs" role="tablist" aria-label="Action categories">
+        <button type="button" class="tab active" data-category="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="tab" data-category="explorer" role="tab" aria-selected="false">Explorer</button>
+        <button type="button" class="tab" data-category="files" role="tab" aria-selected="false">Files</button>
+        <button type="button" class="tab" data-category="workbench" role="tab" aria-selected="false">Workbench</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="actions-list" class="actions-list" role="list"></div>
+    <p id="empty-state" class="empty-state hidden">No matching actions found.</p>
+  </main>
+
+  <footer class="footer">
+    <p id="verification-note" class="verification-note"></p>
+  </footer>
+
+  <div id="recorder-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="recorder-title">
+    <div class="modal">
+      <h2 id="recorder-title">Assign Shortcut</h2>
+      <p id="recorder-action-name" class="meta"></p>
+
+      <div id="recorder-box" class="recorder-box" tabindex="0" aria-live="polite">
+        <span id="recorder-display">Press desired key combination...</span>
+      </div>
+      <p class="recorder-hint">
+        Press modifiers + key (e.g. <kbd>Alt</kbd>+<kbd>E</kbd>). Press <kbd>Esc</kbd> to cancel.
+      </p>
+
+      <div id="recorder-chord-row" class="recorder-chord-row hidden">
+        <button id="add-chord-btn" type="button" class="btn btn-secondary btn-sm">
+          + Add 2nd Chord
+        </button>
+        <button id="clear-chord-btn" type="button" class="btn btn-secondary btn-sm">
+          Clear
+        </button>
+      </div>
+
+      <div id="recorder-status" class="recorder-status hidden">
+        <span id="recorder-badge" class="badge"></span>
+        <p id="recorder-explanation" class="recorder-explanation"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button id="recorder-cancel-btn" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="recorder-save-btn" type="button" class="btn btn-primary" disabled>Save Shortcut</button>
+      </div>
+    </div>
+  </div>
+
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>

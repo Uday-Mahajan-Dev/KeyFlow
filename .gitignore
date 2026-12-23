@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-test/
+*.vsix
+*.map
+*.log
+
+# Test & IDE caches
+.vscode-test/
+.vscode/
+.idea/
+.history/
+
+# Internal planning & OS files
+PROJECT_PLAN.md
+Thumbs.db
+.DS_Store
+
+# Secrets, keys & local env
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
