@@ -32,8 +32,8 @@ Many everyday IDE operations—navigating nested Explorer trees, creating files 
 
 | Environment                           | Status                                            | Notes                                                                                                                                                                                                                                                 |
 |:--------------------------------------|:--------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Visual Studio Code (`>=1.85.0`)**   | **Tested (Automated + Manual)**                   | Verified via unit tests (`42/42`) and `@vscode/test-electron` integration tests (`2/2`) on VS Code `1.151.1`. Interactive inline-input flows (`newFile`, `newFolder`, `renameFile`, `deleteFile`) require manual testing.                             |
-| **Standalone Google Antigravity IDE** | **Statically Verified / Manual Testing Required** | Host detection, `User/keybindings.json` path resolution, and Antigravity-specific reserved shortcuts (`Ctrl+L`, `Ctrl+I`, `Ctrl+Shift+L`, `Ctrl+Shift+I`) are unit-tested. Live execution in standalone Antigravity IDE requires manual verification. |
+| **Visual Studio Code (`>=1.85.0`)**   | **Tested (Automated + Manual)**                   | Verified via unit tests (`48/48`) and `@vscode/test-electron` integration tests (`3/3`) on VS Code `1.151.1`. Interactive inline-input flows (`newFile`, `newFolder`, `renameFile`, `deleteFile`) require manual testing.                             |
+| **Standalone Google Antigravity IDE** | **Tested (Unit + Manual)** | Host detection, `User/keybindings.json` path resolution, and Antigravity-specific reserved shortcuts (`Ctrl+L`, `Ctrl+I`, `Ctrl+Shift+L`, `Ctrl+Shift+I`) are unit-tested. v0.2.0 was manually verified in standalone Antigravity IDE. |
 
 > KeyFlow targets Visual Studio Code and standalone Google Antigravity IDE specifically; compatibility with other VS Code forks is not claimed.
 
@@ -41,23 +41,23 @@ Many everyday IDE operations—navigating nested Explorer trees, creating files 
 
 ## Installation (GitHub Releases VSIX)
 
-Download `keyflow-0.1.0.vsix` from [GitHub Releases](https://github.com/Uday-Mahajan-Dev/KeyFlow/releases).
+Download `keyflow-0.2.0.vsix` from [GitHub Releases](https://github.com/Uday-Mahajan-Dev/KeyFlow/releases).
 
 ### Visual Studio Code
-1. Download `keyflow-0.1.0.vsix` from [GitHub Releases](https://github.com/Uday-Mahajan-Dev/KeyFlow/releases).
+1. Download `keyflow-0.2.0.vsix` from [GitHub Releases](https://github.com/Uday-Mahajan-Dev/KeyFlow/releases).
 2. Open Visual Studio Code.
 3. Open the **Extensions** view (`Ctrl+Shift+X` / `Cmd+Shift+X`).
 4. Open the **Extensions** menu (`...` More Actions).
 5. Choose **Install from VSIX...**.
-6. Select the downloaded `keyflow-0.1.0.vsix` file.
+6. Select the downloaded `keyflow-0.2.0.vsix` file.
 
-*(Alternatively, via CLI: `code --install-extension keyflow-0.1.0.vsix`)*
+*(Alternatively, via CLI: `code --install-extension keyflow-0.2.0.vsix`)*
 
 ### Standalone Google Antigravity IDE
-1. Download `keyflow-0.1.0.vsix` from [GitHub Releases](https://github.com/Uday-Mahajan-Dev/KeyFlow/releases).
+1. Download `keyflow-0.2.0.vsix` from [GitHub Releases](https://github.com/Uday-Mahajan-Dev/KeyFlow/releases).
 2. Open standalone Antigravity IDE.
 3. Open its VS Code-compatible **Extensions** view and choose **Install from VSIX...** from the menu (`...`).
-4. Select the downloaded `keyflow-0.1.0.vsix` file.
+4. Select the downloaded `keyflow-0.2.0.vsix` file.
 5. Verify **KeyFlow: Open Shortcut Manager** appears in the Command Palette and works as expected.
 
 ---
@@ -159,7 +159,7 @@ All notebook actions are scoped to `notebookEditorFocused` so they never interfe
 ## Testing & Verification
 
 ```powershell
-# Strict TypeScript checks (extension + webview), production bundle, and 42 unit tests
+# Strict TypeScript checks (extension + webview), production bundle, and 48 unit tests
 npm test
 
 # Production build
