@@ -2,7 +2,7 @@
   "name": "keyflow",
   "displayName": "KeyFlow",
   "description": "Custom keyboard shortcut manager with conflict prevention and full keyboard-controlled Explorer navigation.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "keyflow",
   "license": "Apache-2.0",
   "icon": "assets/icon.png",
@@ -27,7 +27,9 @@
     "keyboard",
     "explorer",
     "navigation",
-    "antigravity"
+    "antigravity",
+    "jupyter",
+    "notebook"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [],
@@ -104,6 +106,46 @@
       {
         "command": "keyflow.workbench.closeActiveEditor",
         "title": "KeyFlow: Close Active Editor"
+      },
+      {
+        "command": "keyflow.notebook.addCodeAbove",
+        "title": "KeyFlow: Add Code Cell Above"
+      },
+      {
+        "command": "keyflow.notebook.addCodeBelow",
+        "title": "KeyFlow: Add Code Cell Below"
+      },
+      {
+        "command": "keyflow.notebook.addMarkdownAbove",
+        "title": "KeyFlow: Add Markdown Cell Above"
+      },
+      {
+        "command": "keyflow.notebook.addMarkdownBelow",
+        "title": "KeyFlow: Add Markdown Cell Below"
+      },
+      {
+        "command": "keyflow.notebook.addTextAbove",
+        "title": "KeyFlow: Add Text Cell Above"
+      },
+      {
+        "command": "keyflow.notebook.addTextBelow",
+        "title": "KeyFlow: Add Text Cell Below"
+      },
+      {
+        "command": "keyflow.notebook.runAll",
+        "title": "KeyFlow: Run All Cells"
+      },
+      {
+        "command": "keyflow.notebook.runFromCurrent",
+        "title": "KeyFlow: Run All Cells From Current"
+      },
+      {
+        "command": "keyflow.notebook.clearAllOutputs",
+        "title": "KeyFlow: Clear All Cell Outputs"
+      },
+      {
+        "command": "keyflow.notebook.deleteCell",
+        "title": "KeyFlow: Delete Current Cell"
       }
     ]
   },

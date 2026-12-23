@@ -1,6 +1,6 @@
-export type ActionCategory = 'explorer' | 'files' | 'workbench';
+export type ActionCategory = 'explorer' | 'files' | 'workbench' | 'notebook';
 
-export type FocusContext = 'any' | 'editor' | 'explorer';
+export type FocusContext = 'any' | 'editor' | 'explorer' | 'notebook';
 
 export interface ActionDefinition {
   readonly id: string;

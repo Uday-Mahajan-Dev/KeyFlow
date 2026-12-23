@@ -66,7 +66,7 @@ describe('KeyFlowPanelController', () => {
       const res = await controller.handleMessage({ type: 'ready' });
       assert.equal(res.type, 'state');
       if (res.type === 'state') {
-        assert.equal(res.payload.actions.length, 17);
+        assert.equal(res.payload.actions.length, 27);
         assert.ok(res.payload.verificationLimitationNote.includes('cannot be fully evaluated'));
       }
     });

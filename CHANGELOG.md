@@ -2,6 +2,12 @@
 
 All notable changes to **KeyFlow** will be documented in this file.
 
+## [0.2.0] - 2026-12-23
+
+### Added
+- **Jupyter Notebook Category:** Added 10 native `.ipynb` notebook actions (`Add Code Cell Above/Below`, `Add Markdown Cell Above/Below`, `Add Text Cell Above/Below`, `Run All Cells`, `Run All Cells From Current`, `Clear All Cell Outputs`, `Delete Current Cell`) scoped to `notebookEditorFocused`.
+- **Conflict & Context Integration:** Added `notebookEditorFocused` disjoint-focus handling and common native VS Code notebook default shortcuts to conflict detection, plus `Jupyter Notebook` category filtering and search in the Shortcut Manager UI.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

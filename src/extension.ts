@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { registerExplorerActions } from './actions/explorerActions';
 import { registerFileActions } from './actions/fileActions';
+import { registerNotebookActions } from './actions/notebookActions';
 import { registerWorkbenchActions } from './actions/workbenchActions';
 import {
   type CommandAvailabilityReport,
@@ -68,6 +69,7 @@ export function activate(
     ...registerExplorerActions(adapter),
     ...registerFileActions(adapter),
     ...registerWorkbenchActions(adapter),
+    ...registerNotebookActions(adapter),
   );
 
   return { host, adapter, commandAvailability };

@@ -19,6 +19,14 @@ export const INTERNAL_WORKBENCH_COMMANDS = {
   newFolder: 'explorer.newFolder',
   renameFile: 'renameFile',
   deleteFile: 'deleteFile',
+  notebookInsertCodeCellAbove: 'notebook.cell.insertCodeCellAbove',
+  notebookInsertCodeCellBelow: 'notebook.cell.insertCodeCellBelow',
+  notebookInsertMarkdownCellAbove: 'notebook.cell.insertMarkdownCellAbove',
+  notebookInsertMarkdownCellBelow: 'notebook.cell.insertMarkdownCellBelow',
+  notebookExecuteAll: 'notebook.execute',
+  notebookExecuteCellAndBelow: 'notebook.cell.executeCellAndBelow',
+  notebookClearAllOutputs: 'notebook.clearAllCellsOutputs',
+  notebookDeleteCell: 'notebook.cell.delete',
 } as const;
 
 export type InternalCommandKey = keyof typeof INTERNAL_WORKBENCH_COMMANDS;
@@ -151,5 +159,37 @@ export class WorkbenchAdapter {
 
   public deleteFile(): Promise<CommandExecutionResult> {
     return this.executeInternal('deleteFile');
+  }
+
+  public notebookInsertCodeCellAbove(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookInsertCodeCellAbove');
+  }
+
+  public notebookInsertCodeCellBelow(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookInsertCodeCellBelow');
+  }
+
+  public notebookInsertMarkdownCellAbove(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookInsertMarkdownCellAbove');
+  }
+
+  public notebookInsertMarkdownCellBelow(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookInsertMarkdownCellBelow');
+  }
+
+  public notebookExecuteAll(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookExecuteAll');
+  }
+
+  public notebookExecuteCellAndBelow(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookExecuteCellAndBelow');
+  }
+
+  public notebookClearAllOutputs(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookClearAllOutputs');
+  }
+
+  public notebookDeleteCell(): Promise<CommandExecutionResult> {
+    return this.executeInternal('notebookDeleteCell');
   }
 }

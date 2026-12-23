@@ -19,11 +19,12 @@ Many everyday IDE operations—navigating nested Explorer trees, creating files 
 
 *KeyFlow Shortcut Manager running in Visual Studio Code*
 
-- **Custom Shortcut Manager (Webview UI):** Search actions, filter by category (`Explorer`, `Files`, `Workbench`), assign or edit shortcuts via an isolated keyboard recorder, toggle individual actions on/off, and reset KeyFlow-managed shortcuts without touching unrelated user bindings.
+- **Custom Shortcut Manager (Webview UI):** Search actions, filter by category (`Explorer`, `Files`, `Workbench`, `Jupyter Notebook`), assign or edit shortcuts via an isolated keyboard recorder, toggle individual actions on/off, and reset KeyFlow-managed shortcuts without touching unrelated user bindings.
 - **4-Layer Conflict Detection & Honest Statuses:** Evaluates shortcuts against KeyFlow assignments, protected OS/editor/Antigravity shortcuts, user `keybindings.json`, installed extension manifests, and a curated VS Code default snapshot.
 - **Safe JSONC Persistence:** Preserves comments and formatting via `jsonc-parser`, creates timestamped `.bak` backups before edits, re-reads and verifies SHA-256 content hashes before writing, and aborts safely on malformed JSONC or external modifications.
 - **Full Keyboard-Controlled Native Explorer:** Interacts directly with VS Code's native Explorer tree and selection state—never a simulated tree or decoration overlay.
 - **Portable Profile Import/Export:** Export your KeyFlow shortcuts to JSON and import them on another machine with full schema validation and per-entry conflict checks.
+- **Jupyter Notebook Keyboard Productivity:** Dedicated `Jupyter Notebook` category for `.ipynb` cell creation, execution, output clearing, and deletion—scoped strictly to `notebookEditorFocused`.
 
 ---
 
@@ -70,7 +71,7 @@ Download `keyflow-0.1.0.vsix` from [GitHub Releases](https://github.com/Uday-Mah
 
 ## Assigning & Managing Shortcuts
 
-1. Use the search bar or category tabs (`All`, `Explorer`, `Files`, `Workbench`) to locate an action.
+1. Use the search bar or category tabs (`All`, `Explorer`, `Files`, `Workbench`, `Jupyter Notebook`) to locate an action.
 2. Click **Assign** (or **Edit**) to open the modal keyboard recorder.
    - The recorder captures keystrokes **only** while the modal is open.
    - Press your desired modifier + key combination (or click **+ Add 2nd Chord** for a two-chord sequence).
@@ -126,6 +127,28 @@ KeyFlow wraps native workbench/Explorer commands behind an isolated adapter (`Wo
 
 ---
 
+## Jupyter Notebook Operations
+
+All notebook actions are scoped to `notebookEditorFocused` so they never interfere with normal source code editing, and operate directly on the active native notebook editor.
+
+| Action | Command ID | Suggested Shortcut |
+| :--- | :--- | :--- |
+| Add Code Cell Above | `keyflow.notebook.addCodeAbove` | `Ctrl+Shift+Alt+K` |
+| Add Code Cell Below | `keyflow.notebook.addCodeBelow` | `Ctrl+Shift+Alt+J` |
+| Add Markdown Cell Above | `keyflow.notebook.addMarkdownAbove` | `Ctrl+Shift+Alt+M` |
+| Add Markdown Cell Below | `keyflow.notebook.addMarkdownBelow` | `Ctrl+Shift+Alt+N` |
+| Add Text Cell Above | `keyflow.notebook.addTextAbove` | — |
+| Add Text Cell Below | `keyflow.notebook.addTextBelow` | — |
+| Run All Cells | `keyflow.notebook.runAll` | `Ctrl+Shift+Alt+R` |
+| Run All Cells From Current | `keyflow.notebook.runFromCurrent` | `Ctrl+Shift+Alt+E` |
+| Clear All Cell Outputs | `keyflow.notebook.clearAllOutputs` | `Ctrl+Shift+Alt+O` |
+| Delete Current Cell | `keyflow.notebook.deleteCell` | `Ctrl+Shift+Alt+Backspace` |
+
+- **Text vs. Markdown Cells:** Standard `.ipynb` notebooks only define two cell kinds (`Code` and `Markup`). In VS Code and Antigravity, Text cells and Markdown cells map to the same native `Markup` cell type.
+- **Execution Requirements:** Running cells (`Run All Cells`, `Run All Cells From Current`) requires a working notebook kernel (such as Python + the Jupyter extension) in VS Code or Antigravity IDE.
+
+---
+
 ## Profile Import & Export
 
 - **Export Profile:** Saves current KeyFlow assignments to a portable `schemaVersion: 1` JSON file.
@@ -154,6 +177,7 @@ npm run test:integration
 - **Arbitrary Explorer-Selected File Duplication:** Deferred until a reliable supported selection API exists; `duplicateActive` operates on the active editor file or `explorer/context` URI.
 - **`explorer.autoReveal`:** When enabled (VS Code default), switching editor tabs updates the native Explorer selection to the newly focused file.
 - **Select Parent (`keyflow.explorer.selectParent`):** Delegates to `list.collapse`; if an expanded folder is selected, the first invocation collapses it and the second moves selection to its parent.
+- **Notebook Kernel Execution:** `Run All Cells` and `Run All Cells From Current` invoke VS Code's native notebook execution commands (`notebook.execute`, `notebook.cell.executeCellAndBelow`) and require an active kernel in VS Code or Antigravity IDE; automated integration tests verify cell insertion, output clearing, cell deletion, and command availability, while live kernel execution requires manual verification.
 
 ---
 

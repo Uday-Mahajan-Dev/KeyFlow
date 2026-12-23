@@ -59,6 +59,10 @@ const recorderSaveBtn = document.getElementById('recorder-save-btn') as HTMLButt
 
 const MODIFIER_KEYS = new Set(['Control', 'Shift', 'Alt', 'Meta']);
 
+function categoryLabel(category: string): string {
+  return category === 'notebook' ? 'Jupyter Notebook' : category;
+}
+
 function statusLabel(status: ConflictStatus): string {
   switch (status) {
     case 'blocked':
@@ -111,7 +115,8 @@ function render(): void {
     return (
       item.action.title.toLowerCase().includes(query) ||
       item.action.description.toLowerCase().includes(query) ||
-      item.action.id.toLowerCase().includes(query)
+      item.action.id.toLowerCase().includes(query) ||
+      categoryLabel(item.action.category).toLowerCase().includes(query)
     );
   });
 
@@ -140,7 +145,7 @@ function createActionRow(item: ActionViewModel): HTMLElement {
 
   const cat = document.createElement('span');
   cat.className = 'category-pill';
-  cat.textContent = item.action.category;
+  cat.textContent = categoryLabel(item.action.category);
 
   titleLine.appendChild(title);
   titleLine.appendChild(cat);

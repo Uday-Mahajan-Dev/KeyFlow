@@ -20,6 +20,45 @@ async function createSampleWorkspace(): Promise<string> {
     'root content\n',
     'utf8',
   );
+  const sampleNotebook = {
+    cells: [
+      {
+        cell_type: 'code',
+        execution_count: 1,
+        metadata: {},
+        outputs: [
+          {
+            name: 'stdout',
+            output_type: 'stream',
+            text: ['hello from notebook\n'],
+          },
+        ],
+        source: ['print("hello from notebook")'],
+      },
+      {
+        cell_type: 'markdown',
+        metadata: {},
+        source: ['# Sample Heading'],
+      },
+    ],
+    metadata: {
+      kernelspec: {
+        display_name: 'Python 3',
+        language: 'python',
+        name: 'python3',
+      },
+      language_info: {
+        name: 'python',
+      },
+    },
+    nbformat: 4,
+    nbformat_minor: 5,
+  };
+  await fs.writeFile(
+    path.join(workspaceDir, 'sample.ipynb'),
+    JSON.stringify(sampleNotebook, null, 2),
+    'utf8',
+  );
   return workspaceDir;
 }
 
@@ -35,7 +74,7 @@ async function main(): Promise<void> {
     await runTests({
       extensionDevelopmentPath,
       extensionTestsPath,
-      launchArgs: [workspaceDir, '--disable-extensions'],
+      launchArgs: [workspaceDir],
     });
   } finally {
     await fs.rm(workspaceDir, { recursive: true, force: true });

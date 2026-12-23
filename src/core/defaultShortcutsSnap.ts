@@ -40,6 +40,11 @@ const COMMON_VSCODE_DEFAULTS: readonly PlatformDefaultSpec[] = [
   { command: 'workbench.files.action.showActiveFileInExplorer', key: 'ctrl+k r', mac: 'cmd+k r', description: 'Reveal Active File in Explorer' },
   { command: 'editor.action.commentLine', key: 'ctrl+/', mac: 'cmd+/', when: 'editorTextFocus && !editorReadonly', description: 'Toggle Line Comment' },
   { command: 'workbench.action.gotoLine', key: 'ctrl+g', mac: 'ctrl+g', description: 'Go to Line/Column' },
+  { command: 'notebook.cell.execute', key: 'ctrl+enter', mac: 'cmd+enter', when: 'notebookEditorFocused', description: 'Notebook: Execute Cell' },
+  { command: 'notebook.cell.executeAndSelectBelow', key: 'shift+enter', when: 'notebookEditorFocused', description: 'Notebook: Execute Cell and Select Below' },
+  { command: 'notebook.cell.insertCodeCellAbove', key: 'a', when: 'notebookEditorFocused && !inputFocus', description: 'Notebook: Insert Code Cell Above' },
+  { command: 'notebook.cell.insertCodeCellBelow', key: 'b', when: 'notebookEditorFocused && !inputFocus', description: 'Notebook: Insert Code Cell Below' },
+  { command: 'notebook.cell.delete', key: 'shift+delete', when: 'notebookEditorFocused && !inputFocus', description: 'Notebook: Delete Cell' },
 ];
 
 export function getDefaultShortcutSnapshot(

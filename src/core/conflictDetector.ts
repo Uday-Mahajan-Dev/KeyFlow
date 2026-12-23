@@ -32,7 +32,13 @@ export interface ConflictDetectionInput {
 }
 
 const KNOWN_DISJOINT_FOCUS_GROUPS: readonly (readonly string[])[] = [
-  ['editorTextFocus', 'filesExplorerFocus', 'terminalFocus', 'sideBarFocus'],
+  [
+    'editorTextFocus',
+    'filesExplorerFocus',
+    'terminalFocus',
+    'sideBarFocus',
+    'notebookEditorFocused',
+  ],
   ['editorFocus', 'filesExplorerFocus', 'terminalFocus'],
 ];
 

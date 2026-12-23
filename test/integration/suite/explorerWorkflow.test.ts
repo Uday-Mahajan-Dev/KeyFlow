@@ -34,10 +34,10 @@ suite('KeyFlow Native Explorer & Actions Integration', () => {
       rootFileUri.fsPath,
     );
 
-    // Focus native Explorer, move down to alphaFolder, expand, move into nested, expand, and select deep.txt
+    // Focus native Explorer, navigate, expand/collapse, and return focus to the editor
     await vscode.commands.executeCommand('keyflow.explorer.focus');
     await sleep(150);
-    await vscode.commands.executeCommand('keyflow.explorer.next');
+    await vscode.commands.executeCommand('keyflow.explorer.previous');
     await sleep(100);
     await vscode.commands.executeCommand('keyflow.explorer.expand');
     await sleep(150);
@@ -101,5 +101,92 @@ suite('KeyFlow Native Explorer & Actions Integration', () => {
     // Open KeyFlow Shortcut Manager WebviewPanel
     await vscode.commands.executeCommand('keyflow.openManager');
     await sleep(300);
+  });
+
+  test('executes native Jupyter Notebook cell creation, output clearing, and deletion on sample.ipynb', async () => {
+    const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
+    assert.ok(workspaceFolder, 'Expected a workspace folder to be open');
+
+    const nbUri = vscode.Uri.joinPath(workspaceFolder.uri, 'sample.ipynb');
+    const nbDoc = await vscode.workspace.openNotebookDocument(nbUri);
+    const nbEditor = await vscode.window.showNotebookDocument(nbDoc);
+    await sleep(300);
+
+    assert.ok(vscode.window.activeNotebookEditor, 'Notebook editor should be active');
+    assert.equal(nbDoc.cellCount, 2);
+    assert.equal(nbDoc.cellAt(0).outputs.length, 1);
+
+    // Select first cell (code cell)
+    nbEditor.selection = new vscode.NotebookRange(0, 1);
+    await sleep(100);
+
+    // Clear all outputs while preserving cell source and count
+    await vscode.commands.executeCommand('keyflow.notebook.clearAllOutputs');
+    await sleep(250);
+    assert.equal(nbDoc.cellCount, 2);
+    assert.equal(nbDoc.cellAt(0).outputs.length, 0);
+    assert.equal(
+      nbDoc.cellAt(0).document.getText(),
+      'print("hello from notebook")',
+    );
+
+    // Insert code cell above & below
+    nbEditor.selection = new vscode.NotebookRange(0, 1);
+    await vscode.commands.executeCommand('keyflow.notebook.addCodeAbove');
+    await sleep(200);
+    assert.equal(nbDoc.cellCount, 3);
+    assert.equal(nbDoc.cellAt(0).kind, vscode.NotebookCellKind.Code);
+    assert.equal(
+      nbDoc.cellAt(1).document.getText(),
+      'print("hello from notebook")',
+    );
+
+    nbEditor.selection = new vscode.NotebookRange(1, 2);
+    await vscode.commands.executeCommand('keyflow.notebook.addCodeBelow');
+    await sleep(200);
+    assert.equal(nbDoc.cellCount, 4);
+    assert.equal(nbDoc.cellAt(2).kind, vscode.NotebookCellKind.Code);
+
+    // Insert markdown cell above & below
+    await vscode.commands.executeCommand('keyflow.notebook.addMarkdownAbove');
+    await sleep(200);
+    assert.equal(nbDoc.cellCount, 5);
+    assert.equal(nbDoc.cellAt(2).kind, vscode.NotebookCellKind.Markup);
+
+    await vscode.commands.executeCommand('keyflow.notebook.addMarkdownBelow');
+    await sleep(200);
+    assert.equal(nbDoc.cellCount, 6);
+    assert.equal(nbDoc.cellAt(3).kind, vscode.NotebookCellKind.Markup);
+
+    // Insert code cell below when the last cell is selected
+    const lastIdx = nbDoc.cellCount - 1;
+    nbEditor.selection = new vscode.NotebookRange(lastIdx, lastIdx + 1);
+    await vscode.commands.executeCommand('keyflow.notebook.addCodeBelow');
+    await sleep(200);
+    assert.equal(nbDoc.cellCount, 7);
+    assert.equal(
+      nbDoc.cellAt(nbDoc.cellCount - 1).kind,
+      vscode.NotebookCellKind.Code,
+    );
+
+    // Delete current cell without deleting sample.ipynb on disk
+    await vscode.commands.executeCommand('keyflow.notebook.deleteCell');
+    await sleep(200);
+    assert.equal(nbDoc.cellCount, 6);
+    const stat = await fs.stat(nbUri.fsPath);
+    assert.equal(stat.isFile(), true);
+
+    // Switching to a normal text file deactivates activeNotebookEditor
+    // and invoking a notebook command does not modify the text file or notebook
+    const rootFileUri = vscode.Uri.joinPath(workspaceFolder.uri, 'rootFile.txt');
+    const txtDoc = await vscode.workspace.openTextDocument(rootFileUri);
+    await vscode.window.showTextDocument(txtDoc);
+    await sleep(200);
+    assert.equal(vscode.window.activeNotebookEditor, undefined);
+    const beforeTxt = txtDoc.getText();
+    await vscode.commands.executeCommand('keyflow.notebook.addCodeBelow');
+    await sleep(150);
+    assert.equal(txtDoc.getText(), beforeTxt);
+    assert.equal(nbDoc.cellCount, 6);
   });
 });
