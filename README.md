@@ -15,6 +15,10 @@ Many everyday IDE operations—navigating nested Explorer trees, creating files 
 
 ## Main Features
 
+![KeyFlow Shortcut Manager running in Visual Studio Code](assets/screenshots/keyflow-shortcut-manager.png)
+
+*KeyFlow Shortcut Manager running in Visual Studio Code*
+
 - **Custom Shortcut Manager (Webview UI):** Search actions, filter by category (`Explorer`, `Files`, `Workbench`), assign or edit shortcuts via an isolated keyboard recorder, toggle individual actions on/off, and reset KeyFlow-managed shortcuts without touching unrelated user bindings.
 - **4-Layer Conflict Detection & Honest Statuses:** Evaluates shortcuts against KeyFlow assignments, protected OS/editor/Antigravity shortcuts, user `keybindings.json`, installed extension manifests, and a curated VS Code default snapshot.
 - **Safe JSONC Persistence:** Preserves comments and formatting via `jsonc-parser`, creates timestamped `.bak` backups before edits, re-reads and verifies SHA-256 content hashes before writing, and aborts safely on malformed JSONC or external modifications.
@@ -25,9 +29,9 @@ Many everyday IDE operations—navigating nested Explorer trees, creating files 
 
 ## Supported Environments
 
-| Environment | Status | Notes |
-| :--- | :--- | :--- |
-| **Visual Studio Code (`>=1.85.0`)** | **Tested (Automated + Manual)** | Verified via unit tests (`42/42`) and `@vscode/test-electron` integration tests (`2/2`) on VS Code `1.151.1`. Interactive inline-input flows (`newFile`, `newFolder`, `renameFile`, `deleteFile`) require manual testing. |
+| Environment                           | Status                                            | Notes                                                                                                                                                                                                                                                 |
+|:--------------------------------------|:--------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Visual Studio Code (`>=1.85.0`)**   | **Tested (Automated + Manual)**                   | Verified via unit tests (`42/42`) and `@vscode/test-electron` integration tests (`2/2`) on VS Code `1.151.1`. Interactive inline-input flows (`newFile`, `newFolder`, `renameFile`, `deleteFile`) require manual testing.                             |
 | **Standalone Google Antigravity IDE** | **Statically Verified / Manual Testing Required** | Host detection, `User/keybindings.json` path resolution, and Antigravity-specific reserved shortcuts (`Ctrl+L`, `Ctrl+I`, `Ctrl+Shift+L`, `Ctrl+Shift+I`) are unit-tested. Live execution in standalone Antigravity IDE requires manual verification. |
 
 > KeyFlow targets Visual Studio Code and standalone Google Antigravity IDE specifically; compatibility with other VS Code forks is not claimed.
@@ -81,13 +85,13 @@ Download `keyflow-0.1.0.vsix` from [GitHub Releases](https://github.com/Uday-Mah
 
 Because VS Code's Extension API does not expose the compiled runtime keybinding table and arbitrary `when` expressions cannot be evaluated statically, KeyFlow inspects four layers and classifies each shortcut honestly:
 
-| Status | Meaning | Assignable? |
-| :--- | :--- | :--- |
-| **Blocked** | Protected critical OS/editor shortcut (e.g., `Ctrl+C`, `Ctrl+V`, `Ctrl+S`, `Alt+F4`) or active Antigravity shortcut (`Ctrl+L`, `Ctrl+I`, etc.). | No |
-| **Conflicting** | Clashes with another KeyFlow assignment, user `keybindings.json` entry, extension contribution, or built-in default snapshot in an overlapping scope. | No |
-| **Contextual** | Shares a chord with another binding that has a clearly disjoint `when` clause (e.g., `filesExplorerFocus` vs. `editorTextFocus`) or a chord-prefix overlap. | Yes |
-| **Available** | No conflict found in inspectable sources (internal runtime table still cannot be queried via API). | Yes |
-| **Unverified** | `keybindings.json` is malformed or unreadable; writes are aborted safely. | No |
+| Status          | Meaning                                                                                                                                                     | Assignable? |
+|:----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------|
+| **Blocked**     | Protected critical OS/editor shortcut (e.g., `Ctrl+C`, `Ctrl+V`, `Ctrl+S`, `Alt+F4`) or active Antigravity shortcut (`Ctrl+L`, `Ctrl+I`, etc.).             | No          |
+| **Conflicting** | Clashes with another KeyFlow assignment, user `keybindings.json` entry, extension contribution, or built-in default snapshot in an overlapping scope.       | No          |
+| **Contextual**  | Shares a chord with another binding that has a clearly disjoint `when` clause (e.g., `filesExplorerFocus` vs. `editorTextFocus`) or a chord-prefix overlap. | Yes         |
+| **Available**   | No conflict found in inspectable sources (internal runtime table still cannot be queried via API).                                                          | Yes         |
+| **Unverified**  | `keybindings.json` is malformed or unreadable; writes are aborted safely.                                                                                   | No          |
 
 ---
 
@@ -95,17 +99,17 @@ Because VS Code's Extension API does not expose the compiled runtime keybinding 
 
 KeyFlow wraps native workbench/Explorer commands behind an isolated adapter (`WorkbenchAdapter`):
 
-| Action | Command ID | Suggested Shortcut |
-| :--- | :--- | :--- |
-| Focus Explorer | `keyflow.explorer.focus` | `Alt+E` |
-| Return to Active Editor | `keyflow.explorer.returnToEditor` | `Alt+Q` |
-| Next Explorer Item | `keyflow.explorer.next` | `Alt+J` |
-| Previous Explorer Item | `keyflow.explorer.previous` | `Alt+K` |
-| Expand Selected Folder | `keyflow.explorer.expand` | `Alt+L` |
-| Collapse Selected Folder | `keyflow.explorer.collapse` | `Alt+H` |
-| Open / Select Explorer Item | `keyflow.explorer.select` | — |
-| Reveal Active File in Explorer | `keyflow.explorer.revealActive` | `Alt+Shift+E` |
-| Select Parent Folder | `keyflow.explorer.selectParent` | `Alt+U` |
+| Action                         | Command ID                        | Suggested Shortcut |
+|:-------------------------------|:----------------------------------|:-------------------|
+| Focus Explorer                 | `keyflow.explorer.focus`          | `Alt+E`            |
+| Return to Active Editor        | `keyflow.explorer.returnToEditor` | `Alt+Q`            |
+| Next Explorer Item             | `keyflow.explorer.next`           | `Alt+J`            |
+| Previous Explorer Item         | `keyflow.explorer.previous`       | `Alt+K`            |
+| Expand Selected Folder         | `keyflow.explorer.expand`         | `Alt+L`            |
+| Collapse Selected Folder       | `keyflow.explorer.collapse`       | `Alt+H`            |
+| Open / Select Explorer Item    | `keyflow.explorer.select`         | —                  |
+| Reveal Active File in Explorer | `keyflow.explorer.revealActive`   | `Alt+Shift+E`      |
+| Select Parent Folder           | `keyflow.explorer.selectParent`   | `Alt+U`            |
 
 ---
 
@@ -155,12 +159,7 @@ npm run test:integration
 
 ## Screenshots
 
-Screenshots are not yet captured. Recommended captures before public release:
-- [ ] KeyFlow Shortcut Manager (dark theme) showing search, category tabs, and conflict badges.
-- [ ] Keyboard Recorder modal showing a captured shortcut and live conflict status.
-- [ ] Conflict-blocked state (e.g., `Ctrl+S` showing `Blocked`).
-- [ ] Profile import summary banner after importing a JSON profile.
-
+- [x] KeyFlow Shortcut Manager (dark theme) showing search, category tabs, and conflict badges ([view](assets/screenshots/keyflow-shortcut-manager.png)).
 ---
 
 ## License
